@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.env
+.env.*
+.streamlit/secrets.toml
+.venv/
+venv/
+data/
+*.ipynb
+*.zip
+*.log
