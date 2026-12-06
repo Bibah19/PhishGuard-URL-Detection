@@ -1,0 +1,108 @@
+{
+    "created_utc": "2026-12-02T22:26:25.441538+00:00",
+    "random_state": 42,
+    "training_observations": 626619,
+    "validation_observations": 208872,
+    "held_out_testing_observations": 208873,
+    "number_of_features": 40,
+    "feature_names": [
+        "url_length",
+        "hostname_length",
+        "path_length",
+        "query_length",
+        "fragment_length",
+        "domain_length",
+        "tld_length",
+        "subdomain_count",
+        "hostname_label_count",
+        "dot_count",
+        "hyphen_count",
+        "underscore_count",
+        "slash_count",
+        "question_count",
+        "equals_count",
+        "ampersand_count",
+        "at_count",
+        "percent_count",
+        "hash_count",
+        "digit_count",
+        "letter_count",
+        "special_char_count",
+        "digit_ratio",
+        "letter_ratio",
+        "special_char_ratio",
+        "hostname_digit_count",
+        "hostname_digit_ratio",
+        "hostname_hyphen_count",
+        "path_depth",
+        "query_parameter_count",
+        "unique_char_count",
+        "url_entropy",
+        "hostname_entropy",
+        "path_entropy",
+        "has_ip_address",
+        "has_explicit_port",
+        "has_userinfo",
+        "has_punycode",
+        "suspicious_word_count",
+        "max_consecutive_digits"
+    ],
+    "feature_extraction_module_version": "1.1",
+    "feature_extraction_module_sha256": "a71e466890685003dd54ad42a5590708ac8d6305599495c9d88bfd6ea63bf32c",
+    "target_mapping": {
+        "0": "Legitimate",
+        "1": "Phishing"
+    },
+    "decision_rule": "Phishing if predicted score >= selected threshold",
+    "hyperparameter_tuning_metric": "Mean grouped cross-validation average precision",
+    "primary_selection_criterion": "Maximum validation F1-score",
+    "security_selection_criterion": "Maximum validation precision with recall >= 0.90",
+    "recall_target": 0.9,
+    "calibration_method": "No post-hoc calibration applied",
+    "primary_deployment": {
+        "model_name": "Baseline XGBoost",
+        "model_file": "XGBoost_Baseline.joblib",
+        "threshold": 0.4250324070453644
+    },
+    "security_focused_deployment": {
+        "model_name": "Baseline XGBoost",
+        "model_file": "XGBoost_Baseline.joblib",
+        "threshold": 0.30948546528816223
+    },
+    "candidate_configurations": {
+        "Baseline Logistic Regression": {
+            "model_file": "Logistic_Regression_Baseline.joblib",
+            "default_threshold": 0.5,
+            "maximum_f1_threshold": 0.41818830370903015,
+            "recall_priority_threshold": 0.19655191898345947,
+            "maximum_f2_threshold": 0.2632395923137665,
+            "sha256": "384eb6fedec442a44ddcfeb55b2164b7758875f76eb1913f3d3c2e4b45d90dbc"
+        },
+        "Optimised Logistic Regression": {
+            "model_file": "Logistic_Regression_Optimised.joblib",
+            "default_threshold": 0.5,
+            "maximum_f1_threshold": 0.4181779623031616,
+            "recall_priority_threshold": 0.1962227076292038,
+            "maximum_f2_threshold": 0.26266664266586304,
+            "sha256": "d63ee817b6f6c36946620fde5dc95ab931835389bbeac405dd5d7d1a08a3ca3c"
+        },
+        "Baseline XGBoost": {
+            "model_file": "XGBoost_Baseline.joblib",
+            "default_threshold": 0.5,
+            "maximum_f1_threshold": 0.4250324070453644,
+            "recall_priority_threshold": 0.30948546528816223,
+            "maximum_f2_threshold": 0.22751586139202118,
+            "sha256": "e258bcd3cf9655b3458842238564b639d24a982e8bad21deca0341c5a2c4d421"
+        },
+        "Optimised XGBoost": {
+            "model_file": "XGBoost_Optimised.joblib",
+            "default_threshold": 0.5,
+            "maximum_f1_threshold": 0.6415384411811829,
+            "recall_priority_threshold": 0.47298720479011536,
+            "maximum_f2_threshold": 0.3254474699497223,
+            "sha256": "74f5a8aa8034173f4e90494f23335a26d963a13b91d5a7cfc69ef9bdc06ece91"
+        }
+    },
+    "data_partition_sha256": "1df758a9c60cec25f9adaf6f4eca036f668ef37b92c0b37167a17c454241f210",
+    "testing_status": "Not evaluated during model selection"
+}
