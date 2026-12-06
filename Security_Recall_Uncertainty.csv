@@ -1,0 +1,2 @@
+Recall_Target,Observed_Test_Recall,CI_Lower_95,CI_Upper_95,Observed_Target_Met,Entire_95CI_Above_Or_At_Target
+0.9,0.9004184394669292,0.8908173862513651,0.910673068079159,True,False
